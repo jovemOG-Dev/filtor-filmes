@@ -1,0 +1,271 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+/* --- VARIÁVEIS DE CORES QUENTES MODIFICADAS --- */
+:root {
+  /* Laranja/Vermelho escuro como cor principal (fundo e acentos) */
+  --primary-color: #ff6b6b; /* Um tom de coral avermelhado */
+  /* Amarelo/Laranja claro como cor secundária (fundo do header/cartões) */
+  --secondary-color: #ffe66d; /* Um amarelo quente e suave */
+  /* Nova cor para texto em fundos claros */
+  --text-dark: #333333;
+}
+
+body {
+  background-color: var(--primary-color);
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+}
+
+/* --- HEADER REFATORADO (Título à Esquerda) --- */
+header {
+  /* Volta para o layout horizontal */
+  display: flex;
+  flex-direction: row;
+
+  /* Alinha título à esquerda e formulário à direita */
+  justify-content: space-between;
+
+  /* Centraliza verticalmente o conteúdo */
+  align-items: center;
+
+  padding: 1rem 2rem; /* Padding ajustado para o layout horizontal */
+  gap: 1rem;
+
+  font-size: large;
+  color: var(--text-dark);
+  text-shadow: none; /* Remove a sombra */
+  background-color: var(--secondary-color);
+
+  width: 100%;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem; /* Aumenta um pouco para se destacar */
+}
+
+/* --- FORMULÁRIO AJUSTADO --- */
+#form {
+  display: flex;
+  flex-wrap: nowrap; /* Tenta manter em linha em telas maiores */
+  justify-content: flex-end; /* Alinha o formulário à direita do header */
+  gap: 0.75rem; /* Espaço ajustado entre os inputs */
+  max-width: 60%; /* Limita a largura do formulário */
+}
+
+.search {
+  background-color: transparent;
+  border: 2px solid var(--primary-color);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-size: 1rem;
+  color: var(--text-dark);
+  font-family: inherit;
+  min-width: 180px; /* Largura mínima ajustada */
+}
+
+.search:focus {
+  outline: 0;
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.search::placeholder {
+  color: var(--text-dark);
+}
+
+/* Botão de busca */
+.search-btn {
+  background-color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-size: 1rem;
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 100px; /* Largura mínima ajustada */
+}
+
+.search-btn:hover {
+  background-color: transparent;
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.search-btn:focus {
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.5);
+}
+
+/* --- NOVOS ESTILOS PARA FILTROS MODIFICADOS --- */
+.filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  gap: 1rem;
+  background-color: var(--primary-color);
+}
+
+.filter-select {
+  background-color: transparent;
+  border: 2px solid #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 180px;
+  transition: all 0.3s ease;
+}
+
+.filter-select:focus {
+  outline: none;
+  background-color: #fff;
+  color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+.filter-select:hover {
+  background-color: #fff;
+  color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+.filter-select option {
+  background-color: var(--secondary-color);
+  color: var(--text-dark);
+  padding: 0.5rem;
+}
+
+/* --- ESTILOS ORIGINAIS MANTIDOS E AJUSTADOS PARA CORES --- */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  width: 90%;
+  margin: 10px auto;
+}
+
+.tag {
+  color: white;
+  padding: 10px 20px;
+  background-color: #e63946; /* Um vermelho vibrante para as tags (quente) */
+  border-radius: 50px;
+  margin: 5px;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.movie {
+  width: 300px;
+  margin: 1rem;
+  border-radius: 3px;
+  box-shadow: 0.2px 4px 5px rgba(0, 0, 0, 0.1);
+  background-color: var(--secondary-color); /* Fundo do cartão secundário (amarelo) */
+  position: relative;
+  overflow: hidden;
+}
+
+.movie img {
+  width: 100%;
+}
+
+.movie-info {
+  color: var(--text-dark); /* Texto escuro no cartão claro */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem 1rem;
+  letter-spacing: 0.5px;
+}
+
+.movie-info h3 {
+  margin-top: 0;
+}
+
+.movie-info span {
+  background-color: var(--primary-color);
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Cores de pontuação (mantidas claras para destaque) */
+.movie-info span.green {
+  color: #a7f79f; /* Verde claro */
+}
+
+.movie-info span.orange {
+  color: #ffb4a2; /* Laranja claro */
+}
+
+.movie-info span.red {
+  color: #f79f9f; /* Vermelho claro */
+}
+
+.overview {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #fff; /* Fundo do overview branco */
+  color: var(--text-dark); /* Texto escuro no overview */
+  padding: 1rem;
+  max-height: 100%;
+  transform: translateY(101%);
+  transition: transform 0.3s ease-in;
+}
+
+.movie:hover .overview {
+  transform: translateY(0);
+}
+
+.tag.highlight {
+  background-color: #ffaa00; /* Laranja mais intenso para o destaque */
+}
+
+.no-results {
+  color: white;
+}
+
+/* --- MEDIA QUERY PARA RESPONSIVIDADE DO HEADER --- */
+@media (max-width: 900px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start; /* Alinha tudo à esquerda na coluna */
+    padding: 1rem 1rem;
+  }
+
+  #form {
+    flex-wrap: wrap; /* Permite a quebra dos inputs em telas menores */
+    justify-content: flex-start;
+    max-width: 100%;
+  }
+
+  .search {
+    min-width: 150px; /* Ajuste para melhor encaixe em telas menores */
+    flex-grow: 1; /* Permite que cresçam para preencher o espaço */
+  }
+
+  .search-btn {
+    flex-grow: 1;
+  }
+}
